@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://www.schemastore.org/wrangler.json",
   "name": "pawnest",
@@ -6,5 +7,27 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pawnest-production-db",
+      "database_id": "859379b4-9022-4992-a9f5-77d74aef749d"
+    }
+  ],
+  "env": {
+    "staging": {
+      "assets": {
+        "directory": "./public",
+        "binding": "ASSETS"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "pawnest-staging-db",
+          "database_id": "5bd59bf0-5a39-4bd2-bff9-534773723b6b"
+        }
+      ]
+    }
   }
 }
