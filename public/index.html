@@ -12,35 +12,32 @@
 
 <body>
   <header class="site-header">
-    <a class="logo" href="/" aria-label="PawNest home">
-      PawNest
-    </a>
+    <a class="logo" href="/" aria-label="PawNest home">PawNest</a>
 
     <nav class="main-navigation" aria-label="Main navigation">
-      <a href="#dogs">Dogs</a>
-      <a href="#cats">Cats</a>
-      <a href="#shop">Shop All</a>
+      <a href="#dogs" data-i18n="navDogs">Dogs</a>
+      <a href="#cats" data-i18n="navCats">Cats</a>
+      <a href="#shop" data-i18n="navShop">Shop All</a>
     </nav>
 
     <div class="language-selector" aria-label="Language">
-      <button type="button" lang="en" aria-pressed="true">EN</button>
-      <button type="button" lang="es" aria-pressed="false">ES</button>
+      <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+      <button type="button" lang="es" data-language="es" aria-pressed="false">ES</button>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-content">
-        <p class="eyebrow">WELCOME TO PAWNEST</p>
+        <p class="eyebrow" data-i18n="welcome">WELCOME TO PAWNEST</p>
+        <h1 data-i18n="heroTitle">A happier place for every pet.</h1>
 
-        <h1>A happier place for every pet.</h1>
-
-        <p>
+        <p data-i18n="heroDescription">
           Discover useful products to make life better
           for you and your furry companions.
         </p>
 
-        <a class="primary-button" href="#shop">
+        <a class="primary-button" href="#shop" data-i18n="heroButton">
           Explore the collection
         </a>
       </div>
@@ -48,36 +45,46 @@
 
     <section class="categories" id="shop">
       <div class="section-heading">
-        <p class="eyebrow">EXPLORE PAWNEST</p>
-        <h2>Find something special for your pet</h2>
+        <p class="eyebrow" data-i18n="explore">EXPLORE PAWNEST</p>
+        <h2 data-i18n="categoriesTitle">Find something special for your pet</h2>
       </div>
 
       <div class="category-grid">
         <article class="category-card" id="dogs">
-          <h3>For Dogs</h3>
-          <p>Explore products for your best friend.</p>
+          <h3 data-i18n="dogsTitle">For Dogs</h3>
+          <p data-i18n="dogsDescription">Explore products for your best friend.</p>
         </article>
 
         <article class="category-card" id="cats">
-          <h3>For Cats</h3>
-          <p>Discover products for your feline companion.</p>
+          <h3 data-i18n="catsTitle">For Cats</h3>
+          <p data-i18n="catsDescription">Discover products for your feline companion.</p>
         </article>
+      </div>
+
+      <div class="section-heading">
+        <h2 data-i18n="shopCategories">Shop by category</h2>
+      </div>
+
+      <div class="category-grid" id="dynamic-categories" aria-live="polite">
+        <p data-i18n="loading">Loading categories...</p>
       </div>
     </section>
 
     <section class="featured">
-      <p class="eyebrow">PAWNEST COLLECTION</p>
-      <h2>Discover our featured products</h2>
-      <p>Our product collection will be available here soon.</p>
+      <p class="eyebrow" data-i18n="collection">PAWNEST COLLECTION</p>
+      <h2 data-i18n="featuredTitle">Discover our featured products</h2>
+      <p data-i18n="featuredDescription">
+        Our product collection will be available here soon.
+      </p>
     </section>
   </main>
 
   <footer class="site-footer">
     <a class="logo" href="/">PawNest</a>
 
-    <p>A happier place for every pet.</p>
+    <p data-i18n="footerSlogan">A happier place for every pet.</p>
 
-    <p>
+    <p data-i18n="affiliateDisclosure">
       PawNest participates in affiliate programs.
       We may earn commissions from qualifying purchases
       made through affiliate links.
@@ -85,5 +92,128 @@
 
     <p>© 2026 PawNest. All rights reserved.</p>
   </footer>
+
+  <script>
+    const translations = {
+      en: {
+        navDogs: "Dogs",
+        navCats: "Cats",
+        navShop: "Shop All",
+        welcome: "WELCOME TO PAWNEST",
+        heroTitle: "A happier place for every pet.",
+        heroDescription: "Discover useful products to make life better for you and your furry companions.",
+        heroButton: "Explore the collection",
+        explore: "EXPLORE PAWNEST",
+        categoriesTitle: "Find something special for your pet",
+        dogsTitle: "For Dogs",
+        dogsDescription: "Explore products for your best friend.",
+        catsTitle: "For Cats",
+        catsDescription: "Discover products for your feline companion.",
+        shopCategories: "Shop by category",
+        loading: "Loading categories...",
+        categoryError: "Categories could not be loaded. Please try again later.",
+        collection: "PAWNEST COLLECTION",
+        featuredTitle: "Discover our featured products",
+        featuredDescription: "Our product collection will be available here soon.",
+        footerSlogan: "A happier place for every pet.",
+        affiliateDisclosure: "PawNest participates in affiliate programs. We may earn commissions from qualifying purchases made through affiliate links."
+      },
+      es: {
+        navDogs: "Perros",
+        navCats: "Gatos",
+        navShop: "Ver todo",
+        welcome: "BIENVENIDO A PAWNEST",
+        heroTitle: "Un lugar más feliz para cada mascota.",
+        heroDescription: "Descubre productos útiles para mejorar tu vida y la de tus compañeros peludos.",
+        heroButton: "Explorar la colección",
+        explore: "EXPLORA PAWNEST",
+        categoriesTitle: "Encuentra algo especial para tu mascota",
+        dogsTitle: "Para perros",
+        dogsDescription: "Explora productos para tu mejor amigo.",
+        catsTitle: "Para gatos",
+        catsDescription: "Descubre productos para tu compañero felino.",
+        shopCategories: "Compra por categoría",
+        loading: "Cargando categorías...",
+        categoryError: "No se pudieron cargar las categorías. Inténtalo más tarde.",
+        collection: "COLECCIÓN PAWNEST",
+        featuredTitle: "Descubre nuestros productos destacados",
+        featuredDescription: "Nuestra colección de productos estará disponible aquí próximamente.",
+        footerSlogan: "Un lugar más feliz para cada mascota.",
+        affiliateDisclosure: "PawNest participa en programas de afiliados. Podemos recibir comisiones por compras que cumplan los requisitos realizadas mediante enlaces de afiliados."
+      }
+    };
+
+    let currentLanguage = "en";
+
+    const categoryContainer = document.getElementById("dynamic-categories");
+
+    function renderTranslations() {
+      document.documentElement.lang = currentLanguage;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        const translation = translations[currentLanguage][key];
+
+        if (translation) {
+          element.textContent = translation;
+        }
+      });
+
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.language === currentLanguage)
+        );
+      });
+    }
+
+    async function loadCategories() {
+      categoryContainer.textContent = translations[currentLanguage].loading;
+
+      try {
+        const response = await fetch(
+          `/api/categories?lang=${currentLanguage}`
+        );
+
+        if (!response.ok) {
+          throw new Error("Categories request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !Array.isArray(data.categories)) {
+          throw new Error("Invalid categories response");
+        }
+
+        categoryContainer.replaceChildren();
+
+        data.categories.forEach((category) => {
+          const article = document.createElement("article");
+          article.className = "category-card";
+
+          const heading = document.createElement("h3");
+          heading.textContent = category.name;
+
+          article.appendChild(heading);
+          categoryContainer.appendChild(article);
+        });
+      } catch (error) {
+        console.error("Unable to load categories:", error);
+        categoryContainer.textContent =
+          translations[currentLanguage].categoryError;
+      }
+    }
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        currentLanguage = button.dataset.language;
+        renderTranslations();
+        await loadCategories();
+      });
+    });
+
+    renderTranslations();
+    loadCategories();
+  </script>
 </body>
 </html>
