@@ -390,10 +390,14 @@ function clearCookie(name) {
   return buildCookie(name, "", 0);
 }
 
+// Comprueba que la petición viene de este mismo sitio.
+// Sec-Fetch-Site lo pone el navegador y el JavaScript de una página no puede falsificarlo.
+// Se mira primero porque con "Referrer-Policy: no-referrer" el navegador envía "Origin: null"
+// incluso en formularios del mismo sitio.
 function isSameOrigin(request, url) {
-  const origin = request.headers.get("Origin");
-  if (origin) return origin === url.origin;
-  return request.headers.get("Sec-Fetch-Site") === "same-origin";
+  const site = request.headers.get("Sec-Fetch-Site");
+  if (site) return site === "same-origin";
+  return request.headers.get("Origin") === url.origin;
 }
 
 function csrfTokenFor(sessionId) {
@@ -542,7 +546,7 @@ ${bodyHtml}
   const headers = new Headers({
     ...BASE_HEADERS,
     "Content-Type": "text/html; charset=utf-8",
-    "Referrer-Policy": "no-referrer",
+    "Referrer-Policy": "same-origin",
     "Content-Security-Policy":
       "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
   });
